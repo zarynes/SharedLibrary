@@ -317,7 +317,11 @@ public static class HttpUtils
     res.StatusCode = statusCode;
     res.ContentEncoding = Encoding.UTF8;
     res.ContentType = contentType;
-    res.ContentLength64 = content.LongLength;
+    res.ContentLength64 = content.LongLength; 
+      await res.OutputStream.WriteAsync(content);     
+      res.Close();
+ 
+
   }
   public static void AddPaginationHeaders<T>(HttpListenerRequest req, HttpListenerResponse res, Hashtable props, PagedResult<T> pagedResult, int page, int size)
   {
